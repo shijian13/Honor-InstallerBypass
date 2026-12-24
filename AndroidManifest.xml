@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.installerbypass"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <application
+        android:label="Honor InstallerBypass"
+        android:description="@string/xposed_description"
+        android:allowBackup="false"
+        android:debuggable="false">
+
+        <!-- Legacy settings shortcut (optional, for LSPosed manager) -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+    </application>
+</manifest>
