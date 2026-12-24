@@ -1,4 +1,4 @@
-package com.installerbypass;
+package com.installerbypass.honor;
 
 import io.github.libxposed.api.XposedModule;
 import io.github.libxposed.api.XposedModuleInterface;
