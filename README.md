@@ -1,5 +1,7 @@
 # Honor InstallerBypass
 
+**English** | [简体中文](README.zh-CN.md)
+
 LSPosed module (Modern libxposed API 102) that bypasses all security checks in the Honor system package installer and auto-clicks the install button.
 
 ## Features
