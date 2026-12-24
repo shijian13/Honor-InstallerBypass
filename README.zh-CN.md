@@ -39,11 +39,11 @@ LSPosed 模块（Modern libxposed API 102），用于跳过荣耀系统安装程
 # 2. 编译
 javac -encoding UTF-8 -source 17 -target 17 \
   -classpath "$ANDROID_JAR:libxposed-api-102.jar" \
-  -d build/classes src/com/installerbypass/honor/MainHook.java
+  -d build/classes src/io/github/shijian13/pass/MainHook.java
 
 # 3. DEX（只转你自己的类，不含 API）
 d8 --release --lib "$ANDROID_JAR" --output build/dex \
-  build/classes/com/installerbypass/honor/MainHook.class
+  build/classes/io/github/shijian13/pass/MainHook.class
 
 # 4. 打包资源
 aapt2 compile --dir res -o build/res.zip
@@ -63,7 +63,7 @@ apksigner sign --ks your.keystore --out Honor-InstallerBypass-v1.0.apk module_al
 
 ```
 ├── AndroidManifest.xml          # 无 xposed* meta-data（Modern API）
-├── src/com/installerbypass/honor/
+├── src/io/github/shijian13/pass/
 │   └── MainHook.java            # 入口：extends XposedModule
 ├── META-INF/xposed/
 │   ├── java_init.list           # 入口类全限定名
