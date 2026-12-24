@@ -39,11 +39,11 @@ No Gradle. Build chain: `javac → d8 → aapt2 → zipalign → apksigner`
 # 2. Compile
 javac -encoding UTF-8 -source 17 -target 17 \
   -classpath "$ANDROID_JAR:libxposed-api-102.jar" \
-  -d build/classes src/com/installerbypass/honor/MainHook.java
+  -d build/classes src/io/github/shijian13/pass/MainHook.java
 
 # 3. DEX (only your classes, NOT the API)
 d8 --release --lib "$ANDROID_JAR" --output build/dex \
-  build/classes/com/installerbypass/honor/MainHook.class
+  build/classes/io/github/shijian13/pass/MainHook.class
 
 # 4. Package
 aapt2 compile --dir res -o build/res.zip
@@ -63,7 +63,7 @@ apksigner sign --ks your.keystore --out Honor-InstallerBypass-v1.0.apk module_al
 
 ```
 ├── AndroidManifest.xml          # No xposed* meta-data (Modern API)
-├── src/com/installerbypass/honor/
+├── src/io/github/shijian13/pass/
 │   └── MainHook.java            # Entry: extends XposedModule
 ├── META-INF/xposed/
 │   ├── java_init.list           # Entry class FQCN
